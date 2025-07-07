@@ -1,7 +1,7 @@
 name: SkinsRestorerLink2Npc
 version: '${project.version}'
 main: net.dxzzz.skinsrestorerlink2npc.SkinsRestorerLink2Npc
-depend: [SkinsRestorer]
+depend: [SkinsRestorer,PlaceholderAPI]
 commands:
   dxzskin:
     description: "皮肤系统-管理员用"
@@ -11,7 +11,8 @@ commands:
             §e/dxzskin update <player> §f- §a为玩家刷新正版皮肤\n
             §e/dxzskin clear <player> §f- §a清除玩家的皮肤\n
             §e/dxzskin set <player> <skinName> §f- §a将玩家的皮肤设置为某个正版玩家的皮肤\n
-            §e/dxzskin url <player> <skinURL> §f- §a将玩家的皮肤设置为某个URL指定的皮肤\n"
+            §e/dxzskin url <player> <skinURL> §f- §a将玩家的皮肤设置为某个URL指定的皮肤\n
+            §e/dxzskin lpc <player> §f- §a清除玩家的dxzskins.using.*权限"
 
 
 permissions:

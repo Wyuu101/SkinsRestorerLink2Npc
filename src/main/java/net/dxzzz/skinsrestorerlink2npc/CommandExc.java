@@ -97,6 +97,20 @@ public class CommandExc implements CommandExecutor {
                     UpdatePlayerSkinURL(target, skinURL);
                     return true;
                 }
+            case "lpc":
+                if (args.length < 2) {
+                    sender.sendMessage("§c缺乏参数");
+                    return false;
+                } else{
+                    String targetName = args[1];
+                    Player target = Bukkit.getPlayer(targetName);
+                    if (target == null || !target.isOnline()) {
+                        sender.sendMessage("§c目标玩家不在线");
+                        return true;
+                    }
+                    ClearPlayerSkinUsingPermission(target);
+                    return true;
+                }
         }
         return true;
     }
@@ -104,7 +118,7 @@ public class CommandExc implements CommandExecutor {
 
     // 更新正版玩家皮肤
     private void UpdateGenuinePlayerSkin(Player target ,String skinName){
-        if (!target.hasPermission("zbverify.skin")) {
+        if (!target.hasPermission("dxzskins.have.zhengban")) {
             target.sendMessage("§b皮肤系统 >> §c你还没有进行正版验证，快输入§e /zb §c进行验证吧~");
             return;
         }
@@ -185,5 +199,10 @@ public class CommandExc implements CommandExecutor {
         // 为离线玩家清空皮肤
         playerStorage.setSkinIdOfPlayer(target.getUniqueId(), null);
         target.sendMessage("§b皮肤系统 >> §a已重置皮肤，重新加入服务器以生效~");
+    }
+
+    private void ClearPlayerSkinUsingPermission(Player target){
+        PermissionManager permissionManager = new PermissionManager(target, plugin);
+        permissionManager.removeAllPermissionsWithPrefix("dxzskins.using");
     }
 }
